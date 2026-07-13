@@ -56,7 +56,7 @@ public class GameController : MonoBehaviour
         }
         else if (state == GameState.Battle)
         {
-            BattleSystem.Instance.HandleUpdate();
+            // BattleSystem.Instance.HandleUpdate();
         }
     }
     public void StartBattle()
