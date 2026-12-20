@@ -1,7 +1,7 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 
 public enum GameState { FreeRoam, Dialog, Battle };
 public class GameController : MonoBehaviour
@@ -17,8 +17,23 @@ public class GameController : MonoBehaviour
 
     GameState state;
 
+    // Guardamos se estamos na simulação para ignorar a lógica padrão do GameController
+    private bool isSimulationScene = false;
+
     private void Awake()
     {
+        if (SceneManager.GetActiveScene().name == "SimulationScene")
+        {
+            isSimulationScene = true;
+            Debug.Log("[GameController] Modo Simulação Ativo. Ignorando fluxo de Menu/Persistência.");
+        }
+
+        if (isSimulationScene)
+        {
+            Instance = this;
+            return;
+        }
+
         // Configura o singleton
         if (Instance != null && Instance != this)
         {
@@ -28,9 +43,17 @@ public class GameController : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject); // O objeto persiste entre cenas
     }
+
     private void Start()
     {
-        mainMenu.SetActive(true);
+        if (isSimulationScene)
+        {
+            state = GameState.Battle;
+            if (mainMenu != null) mainMenu.SetActive(false);
+            return;
+        }
+
+        if (mainMenu != null) mainMenu.SetActive(true);
 
         DialogManager.Instance.OnShowDialog += () =>
         {
@@ -46,6 +69,8 @@ public class GameController : MonoBehaviour
 
     private void Update()
     {
+        if (isSimulationScene) return;
+
         if (state == GameState.FreeRoam)
         {
             playerController.HandleUpdate();
@@ -91,7 +116,8 @@ public class GameController : MonoBehaviour
 
     public void SetPlayerCanMove(bool canMove)
     {
-        playerController.SetCanMove(canMove);
+        if (playerController != null)
+            playerController.SetCanMove(canMove);
     }
 
     public void StartCutscene()

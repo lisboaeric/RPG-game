@@ -64,6 +64,13 @@ sysinfo.txt
 # Crashlytics generated file
 crashlytics-build.properties
 
+# Python cache & temporary simulation I/O files
+__pycache__/
+Assets/Scripts/Python/__pycache__.meta
+TCC_Sim/*.json
+TCC_Sim/*.flag
+TCC_Sim/*.tmp
+
 # Packed Addressables
 /[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 

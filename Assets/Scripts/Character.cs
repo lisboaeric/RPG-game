@@ -19,7 +19,7 @@ public class Character
     public bool IsDefeated => CurrentHP <= 0;
 
     // Fração da barra ATB (0.0 – 1.0) — útil para o agente ler o estado
-    public float ATBNormalized => ATBCharge / 100f;
+    public float ATBNormalized => Mathf.Clamp01(ATBCharge / 100f);
 
     // Fração do HP (0.0 – 1.0) — útil para o agente ler o estado
     public float HPNormalized => (float)CurrentHP / MaxHP;
